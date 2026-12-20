@@ -10,7 +10,8 @@
     "dev": "node --watch src/index.js",
     "test": "node --test",
     "demo": "node scripts/demo.js",
-    "benchmark:retrieval": "node benchmarks/evilearn-mem-benchmark-v0.1/run.js"
+    "benchmark:retrieval": "node benchmarks/evilearn-mem-benchmark-v0.1/run.js",
+    "benchmark:retrieval:v0.2": "node benchmarks/evilearn-mem-benchmark-v0.2/run.js"
   },
   "dependencies": {
     "@google/genai": "^1.30.0"

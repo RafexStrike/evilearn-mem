@@ -1,0 +1,1366 @@
+{
+  "benchmark": "EviLearn-Mem Retrieval Benchmark v0.2",
+  "generatedAt": "2026-12-20T07:07:43.405Z",
+  "dataset": {
+    "id": "evilearn-synthetic-retrieval-v0.2",
+    "version": "0.2.0",
+    "learnerCount": 3,
+    "episodeCount": 24,
+    "queryCount": 12,
+    "provenance": "Newly authored synthetic benchmark cases; no real learner records or external dataset claims."
+  },
+  "config": {
+    "k": 5,
+    "warmupRuns": 1,
+    "timedRepeatsPerQuery": 20,
+    "embeddings": "deterministic local feature hash",
+    "geminiEmbeddings": false,
+    "cutoff": "2026-12-20T12:00:00.000Z"
+  },
+  "methods": {
+    "chronological": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.75,
+          "sampleStdDev": 0.45226701686664544,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.16666666666666666,
+          "sampleStdDev": 0.11547005383792516,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 0.3334325396825397,
+          "sampleStdDev": 0.2443741656178316,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 0.4024468689346623,
+          "sampleStdDev": 0.2848141133553806,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.0033808791666667844,
+          "sampleStdDev": 0.0012501907624361086,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "reciprocalRank": 0.14285714285714285,
+          "ndcgAtK": 0,
+          "latencyMs": 0.0065551499999990884,
+          "rankedIds": [
+            "learner-a-e08",
+            "learner-a-e07",
+            "learner-a-e06",
+            "learner-a-e05",
+            "learner-a-e04"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "reciprocalRank": 0.16666666666666666,
+          "ndcgAtK": 0,
+          "latencyMs": 0.004016300000001039,
+          "rankedIds": [
+            "learner-a-e08",
+            "learner-a-e07",
+            "learner-a-e06",
+            "learner-a-e05",
+            "learner-a-e04"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.2,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 0.004382350000000201,
+          "rankedIds": [
+            "learner-a-e08",
+            "learner-a-e07",
+            "learner-a-e06",
+            "learner-a-e05",
+            "learner-a-e04"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.25,
+          "ndcgAtK": 0.43067655807339306,
+          "latencyMs": 0.0038751500000007155,
+          "rankedIds": [
+            "learner-a-e08",
+            "learner-a-e07",
+            "learner-a-e06",
+            "learner-a-e05",
+            "learner-a-e04"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.2,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 0.0038423500000003942,
+          "rankedIds": [
+            "learner-b-e08",
+            "learner-b-e07",
+            "learner-b-e06",
+            "learner-b-e05",
+            "learner-b-e04"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.25,
+          "ndcgAtK": 0.43067655807339306,
+          "latencyMs": 0.0026677499999991027,
+          "rankedIds": [
+            "learner-b-e08",
+            "learner-b-e07",
+            "learner-b-e06",
+            "learner-b-e05",
+            "learner-b-e04"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.5,
+          "latencyMs": 0.0030565999999986105,
+          "rankedIds": [
+            "learner-b-e08",
+            "learner-b-e07",
+            "learner-b-e06",
+            "learner-b-e05",
+            "learner-b-e04"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.0025618500000003765,
+          "rankedIds": [
+            "learner-b-e08",
+            "learner-b-e07",
+            "learner-b-e06",
+            "learner-b-e05",
+            "learner-b-e04"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.5,
+          "latencyMs": 0.0026685500000002806,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e07",
+            "learner-c-e06",
+            "learner-c-e05",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.00236434999999986,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e07",
+            "learner-c-e06",
+            "learner-c-e05",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9324441894571632,
+          "latencyMs": 0.002135450000000816,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e07",
+            "learner-c-e06",
+            "learner-c-e05",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "reciprocalRank": 0.125,
+          "ndcgAtK": 0,
+          "latencyMs": 0.0024447000000009213,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e07",
+            "learner-c-e06",
+            "learner-c-e05",
+            "learner-c-e04"
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.9583333333333334,
+          "sampleStdDev": 0.14433756729740643,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.21666666666666667,
+          "sampleStdDev": 0.057735026918962595,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 0.982262883582581,
+          "sampleStdDev": 0.061443173629467586,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.05352358749999961,
+          "sampleStdDev": 0.0145217920461431,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.09278669999999992,
+          "rankedIds": [
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e04",
+            "learner-a-e03"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.06656774999999904,
+          "rankedIds": [
+            "learner-a-e03",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.06235610000000058,
+          "rankedIds": [
+            "learner-a-e04",
+            "learner-a-e01",
+            "learner-a-e03",
+            "learner-a-e02",
+            "learner-a-e08"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.05305335000000042,
+          "rankedIds": [
+            "learner-a-e05",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e08",
+            "learner-a-e07"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.049543349999998654,
+          "rankedIds": [
+            "learner-b-e04",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e06",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.043895699999999496,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e04",
+            "learner-b-e01",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.04733474999999991,
+          "rankedIds": [
+            "learner-b-e06",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e01",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.04800025000000012,
+          "rankedIds": [
+            "learner-b-e07",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e06",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.04779600000000066,
+          "rankedIds": [
+            "learner-c-e06",
+            "learner-c-e03",
+            "learner-c-e04",
+            "learner-c-e01",
+            "learner-c-e07"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.04050659999999908,
+          "rankedIds": [
+            "learner-c-e07",
+            "learner-c-e03",
+            "learner-c-e05",
+            "learner-c-e04",
+            "learner-c-e01"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.7871546029909718,
+          "latencyMs": 0.04769894999999806,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e03",
+            "learner-c-e04",
+            "learner-c-e01",
+            "learner-c-e06"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.04274354999999943,
+          "rankedIds": [
+            "learner-c-e01",
+            "learner-c-e03",
+            "learner-c-e07",
+            "learner-c-e05",
+            "learner-c-e04"
+          ]
+        }
+      ]
+    },
+    "dense-hash": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.9583333333333334,
+          "sampleStdDev": 0.14433756729740643,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.21666666666666667,
+          "sampleStdDev": 0.057735026918962595,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 0.8194444444444443,
+          "sampleStdDev": 0.27022561966232134,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 0.8483286553087788,
+          "sampleStdDev": 0.1972288338267107,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.13006543750000019,
+          "sampleStdDev": 0.04084228197436709,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.21615314999999952,
+          "rankedIds": [
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e03",
+            "learner-a-e06",
+            "learner-a-e07"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.17896555000000164,
+          "rankedIds": [
+            "learner-a-e02",
+            "learner-a-e03",
+            "learner-a-e07",
+            "learner-a-e04",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.14112565000000074,
+          "rankedIds": [
+            "learner-a-e02",
+            "learner-a-e04",
+            "learner-a-e07",
+            "learner-a-e03",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.1305351000000016,
+          "rankedIds": [
+            "learner-a-e05",
+            "learner-a-e02",
+            "learner-a-e03",
+            "learner-a-e04",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.11089530000000067,
+          "rankedIds": [
+            "learner-b-e04",
+            "learner-b-e01",
+            "learner-b-e03",
+            "learner-b-e06",
+            "learner-b-e05"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.10224955000000051,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e01",
+            "learner-b-e08",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.5,
+          "latencyMs": 0.10022930000000016,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e06",
+            "learner-b-e01",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.09976919999999936,
+          "rankedIds": [
+            "learner-b-e07",
+            "learner-b-e08",
+            "learner-b-e06",
+            "learner-b-e03",
+            "learner-b-e01"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.09971925000000184,
+          "rankedIds": [
+            "learner-c-e02",
+            "learner-c-e06",
+            "learner-c-e07",
+            "learner-c-e08",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.09910074999999807,
+          "rankedIds": [
+            "learner-c-e07",
+            "learner-c-e03",
+            "learner-c-e06",
+            "learner-c-e08",
+            "learner-c-e01"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.7871546029909718,
+          "latencyMs": 0.10006324999999805,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e07",
+            "learner-c-e01",
+            "learner-c-e04",
+            "learner-c-e03"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.18197919999999995,
+          "rankedIds": [
+            "learner-c-e01",
+            "learner-c-e07",
+            "learner-c-e03",
+            "learner-c-e05",
+            "learner-c-e06"
+          ]
+        }
+      ]
+    },
+    "bm25+dense-hash": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.9583333333333334,
+          "sampleStdDev": 0.14433756729740643,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.21666666666666667,
+          "sampleStdDev": 0.057735026918962595,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 0.9583333333333334,
+          "sampleStdDev": 0.14433756729740643,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 0.9515070297135358,
+          "sampleStdDev": 0.11805129540712725,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.12526985833333262,
+          "sampleStdDev": 0.04313508362293589,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.18696315000000113,
+          "rankedIds": [
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e03",
+            "learner-a-e06"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.22142539999999897,
+          "rankedIds": [
+            "learner-a-e03",
+            "learner-a-e02",
+            "learner-a-e04",
+            "learner-a-e07",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.1621006499999993,
+          "rankedIds": [
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e03",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.12331555000000023,
+          "rankedIds": [
+            "learner-a-e05",
+            "learner-a-e02",
+            "learner-a-e04",
+            "learner-a-e03",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.12270054999999828,
+          "rankedIds": [
+            "learner-b-e04",
+            "learner-b-e05",
+            "learner-b-e01",
+            "learner-b-e03",
+            "learner-b-e06"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.11826804999999822,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e01",
+            "learner-b-e08",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 0.11221855000000006,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e06",
+            "learner-b-e02",
+            "learner-b-e01",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.0946889999999982,
+          "rankedIds": [
+            "learner-b-e07",
+            "learner-b-e08",
+            "learner-b-e06",
+            "learner-b-e02",
+            "learner-b-e03"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.09296150000000125,
+          "rankedIds": [
+            "learner-c-e06",
+            "learner-c-e02",
+            "learner-c-e07",
+            "learner-c-e08",
+            "learner-c-e03"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.09086259999999768,
+          "rankedIds": [
+            "learner-c-e07",
+            "learner-c-e03",
+            "learner-c-e06",
+            "learner-c-e08",
+            "learner-c-e01"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.7871546029909718,
+          "latencyMs": 0.09164909999999934,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e03",
+            "learner-c-e07",
+            "learner-c-e01",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.0860841999999991,
+          "rankedIds": [
+            "learner-c-e01",
+            "learner-c-e03",
+            "learner-c-e07",
+            "learner-c-e05",
+            "learner-c-e06"
+          ]
+        }
+      ]
+    },
+    "full-evilearn-hybrid": {
+      "summary": {
+        "recallAtK": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.2333333333333333,
+          "sampleStdDev": 0.0778498944161523,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.5817311624999991,
+          "sampleStdDev": 0.13343592224327502,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.7153061999999991,
+          "rankedIds": [
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e03",
+            "learner-a-e07",
+            "learner-a-e04"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5077280499999972,
+          "rankedIds": [
+            "learner-a-e03",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e05",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.4894621999999984,
+          "rankedIds": [
+            "learner-a-e04",
+            "learner-a-e03",
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e05"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.48641250000000297,
+          "rankedIds": [
+            "learner-a-e05",
+            "learner-a-e03",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.47135899999999964,
+          "rankedIds": [
+            "learner-b-e04",
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e06",
+            "learner-b-e08"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.4619185999999985,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e04",
+            "learner-b-e02",
+            "learner-b-e08",
+            "learner-b-e07"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.7241738000000012,
+          "rankedIds": [
+            "learner-b-e06",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e08",
+            "learner-b-e07"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.45852499999999735,
+          "rankedIds": [
+            "learner-b-e07",
+            "learner-b-e08",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e06"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.4519602499999976,
+          "rankedIds": [
+            "learner-c-e06",
+            "learner-c-e08",
+            "learner-c-e05",
+            "learner-c-e03",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.7811658499999978,
+          "rankedIds": [
+            "learner-c-e07",
+            "learner-c-e04",
+            "learner-c-e03",
+            "learner-c-e08",
+            "learner-c-e05"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.7216696500000026,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e05",
+            "learner-c-e06",
+            "learner-c-e03",
+            "learner-c-e04"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.7110928499999971,
+          "rankedIds": [
+            "learner-c-e01",
+            "learner-c-e03",
+            "learner-c-e07",
+            "learner-c-e08",
+            "learner-c-e05"
+          ]
+        }
+      ]
+    },
+    "full-hybrid-no-curriculum-edges": {
+      "summary": {
+        "recallAtK": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "precisionAtK": {
+          "mean": 0.2333333333333333,
+          "sampleStdDev": 0.0778498944161523,
+          "n": 12
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "ndcgAtK": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 12
+        },
+        "latencyMs": {
+          "mean": 0.41936359999999934,
+          "sampleStdDev": 0.059436387127314534,
+          "n": 12
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5308395000000019,
+          "rankedIds": [
+            "learner-a-e01",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e04",
+            "learner-a-e08"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.38337450000000217,
+          "rankedIds": [
+            "learner-a-e03",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e07",
+            "learner-a-e01"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.38484874999999763,
+          "rankedIds": [
+            "learner-a-e04",
+            "learner-a-e01",
+            "learner-a-e03",
+            "learner-a-e02",
+            "learner-a-e08"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "learnerId": "learner-a",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3928350999999964,
+          "rankedIds": [
+            "learner-a-e05",
+            "learner-a-e04",
+            "learner-a-e02",
+            "learner-a-e08",
+            "learner-a-e07"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5043724500000053,
+          "rankedIds": [
+            "learner-b-e04",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e06",
+            "learner-b-e08"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5136589000000015,
+          "rankedIds": [
+            "learner-b-e05",
+            "learner-b-e02",
+            "learner-b-e04",
+            "learner-b-e08",
+            "learner-b-e07"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.40933149999999896,
+          "rankedIds": [
+            "learner-b-e06",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e08",
+            "learner-b-e07"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "learnerId": "learner-b",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3832104500000014,
+          "rankedIds": [
+            "learner-b-e07",
+            "learner-b-e02",
+            "learner-b-e05",
+            "learner-b-e06",
+            "learner-b-e08"
+          ]
+        },
+        {
+          "queryId": "q09",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3815279500000003,
+          "rankedIds": [
+            "learner-c-e06",
+            "learner-c-e03",
+            "learner-c-e04",
+            "learner-c-e07",
+            "learner-c-e01"
+          ]
+        },
+        {
+          "queryId": "q10",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.39193104999999945,
+          "rankedIds": [
+            "learner-c-e07",
+            "learner-c-e03",
+            "learner-c-e08",
+            "learner-c-e05",
+            "learner-c-e06"
+          ]
+        },
+        {
+          "queryId": "q11",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3867707999999993,
+          "rankedIds": [
+            "learner-c-e08",
+            "learner-c-e05",
+            "learner-c-e03",
+            "learner-c-e04",
+            "learner-c-e07"
+          ]
+        },
+        {
+          "queryId": "q12",
+          "learnerId": "learner-c",
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3696622499999876,
+          "rankedIds": [
+            "learner-c-e01",
+            "learner-c-e03",
+            "learner-c-e07",
+            "learner-c-e08",
+            "learner-c-e05"
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "All ranking methods are restricted to the query learner’s episodes; cross-learner records are excluded before ranking.",
+    "The no-curriculum-edges ablation removes dataset conceptEdges but retains episode-to-concept graph links and all other retrieval features. It estimates the contribution of explicit curriculum edges, not the total contribution of PPR.",
+    "The full service still includes its fixed internal feature weights and MMR. This benchmark does not expose or retune those weights.",
+    "Latency excludes one warm-up pass and averages the configured timed repeats for each query. It remains machine-dependent."
+  ]
+}

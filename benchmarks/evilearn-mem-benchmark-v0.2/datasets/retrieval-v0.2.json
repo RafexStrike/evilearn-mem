@@ -1,0 +1,548 @@
+{
+  "datasetId": "evilearn-synthetic-retrieval-v0.2",
+  "version": "0.2.0",
+  "provenance": "Newly authored synthetic benchmark cases; no real learner records or external dataset claims.",
+  "description": "Multi-learner controlled retrieval cases with lexical variation, cross-learner distractors, concept relationships, and graded relevance labels.",
+  "learners": [
+    "learner-a",
+    "learner-b",
+    "learner-c"
+  ],
+  "concepts": [
+    {
+      "id": "callback",
+      "name": "Callbacks"
+    },
+    {
+      "id": "async",
+      "name": "Asynchronous JavaScript"
+    },
+    {
+      "id": "event-loop",
+      "name": "Event Loop"
+    },
+    {
+      "id": "promise",
+      "name": "Promises"
+    },
+    {
+      "id": "scope",
+      "name": "Lexical Scope"
+    },
+    {
+      "id": "closure",
+      "name": "Closures"
+    },
+    {
+      "id": "http",
+      "name": "HTTP Requests"
+    },
+    {
+      "id": "database",
+      "name": "Database Transactions"
+    },
+    {
+      "id": "sql",
+      "name": "SQL Joins"
+    },
+    {
+      "id": "auth",
+      "name": "Authentication"
+    }
+  ],
+  "conceptEdges": [
+    {
+      "source": "callback",
+      "target": "async",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "promise",
+      "target": "async",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "event-loop",
+      "target": "async",
+      "type": "related_to",
+      "weight": 0.8,
+      "bidirectional": true
+    },
+    {
+      "source": "scope",
+      "target": "closure",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "database",
+      "target": "sql",
+      "type": "prerequisite_of",
+      "weight": 0.9,
+      "bidirectional": true
+    },
+    {
+      "source": "auth",
+      "target": "http",
+      "type": "related_to",
+      "weight": 0.7,
+      "bidirectional": true
+    }
+  ],
+  "episodes": [
+    {
+      "id": "learner-a-e01",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner repeatedly assumed a callback executes immediately. Evidence showed it runs when the receiving API or event schedules it.",
+      "summary": "Repeated callback timing misconception.",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e02",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner initially said the callback runs before the current function begins, then traced the call sequence.",
+      "summary": "Callback execution-order error.",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e03",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Learner distinguished asynchronous waiting from parallel execution and explained that JavaScript can continue running other work.",
+      "summary": "Asynchronous execution explanation.",
+      "updatedAt": "2026-11-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e04",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Learner confused the event loop with parallel execution; reviewed call stack, task queue, and microtasks.",
+      "summary": "Event-loop misconception.",
+      "updatedAt": "2026-11-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e05",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled, and rejected Promise states and how then handlers are scheduled.",
+      "summary": "Promise states and handlers.",
+      "updatedAt": "2026-11-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e06",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical scope lookup through nested functions and identified which binding an inner function reads.",
+      "summary": "Lexical scope tracing.",
+      "updatedAt": "2026-11-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e07",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains lexical environment.",
+      "updatedAt": "2026-11-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e08",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH, and DELETE and explained their request semantics.",
+      "summary": "HTTP method semantics.",
+      "updatedAt": "2026-11-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e01",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Student distinguished asynchronous waiting from parallel execution and described that JavaScript can continue running other work.",
+      "summary": "Asynchronous execution explanation.",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e02",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Student confused the event loop with parallel execution; reviewed call stack, task queue, and microtasks.",
+      "summary": "Event-loop misconception.",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e03",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Student described pending, fulfilled, and rejected Promise states and how then handlers are scheduled.",
+      "summary": "Promise states and handlers.",
+      "updatedAt": "2026-11-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e04",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Student traced lexical scope lookup through nested functions and identified which binding an inner function reads.",
+      "summary": "Lexical scope tracing.",
+      "updatedAt": "2026-11-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e05",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Student used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains lexical environment.",
+      "updatedAt": "2026-11-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e06",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student compared GET, POST, PUT, PATCH, and DELETE and described their request semantics.",
+      "summary": "HTTP method semantics.",
+      "updatedAt": "2026-11-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e07",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student described atomicity and rollback when a transaction fails partway through.",
+      "summary": "Transaction atomicity and rollback.",
+      "updatedAt": "2026-11-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e08",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Student joined customers and orders using a foreign key and described why an inner join omits unmatched rows.",
+      "summary": "SQL join reasoning.",
+      "updatedAt": "2026-11-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e01",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled, and rejected Promise states and how then handlers are scheduled.",
+      "summary": "Promise states and handlers.",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e02",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical scope lookup through nested functions and identified which binding an inner function reads.",
+      "summary": "Lexical scope tracing.",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e03",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains lexical environment.",
+      "updatedAt": "2026-11-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e04",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH, and DELETE and explained their request semantics.",
+      "summary": "HTTP method semantics.",
+      "updatedAt": "2026-11-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e05",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner explained atomicity and rollback when a transaction fails partway through.",
+      "summary": "Transaction atomicity and rollback.",
+      "updatedAt": "2026-11-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e06",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Learner joined customers and orders using a foreign key and explained why an inner join omits unmatched rows.",
+      "summary": "SQL join reasoning.",
+      "updatedAt": "2026-11-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e07",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Learner distinguished authentication from authorization and described session validation.",
+      "summary": "Authentication versus authorization.",
+      "updatedAt": "2026-11-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e08",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner mixed up transaction isolation with durability; worked through concurrent reads and persistence after commit.",
+      "summary": "ACID property misconception.",
+      "updatedAt": "2026-11-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "learnerId": "learner-a",
+      "text": "Find the earlier mistaken belief about when a callback runs.",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-a-e01": 3,
+        "learner-a-e02": 2
+      }
+    },
+    {
+      "id": "q02",
+      "learnerId": "learner-a",
+      "text": "What did the learner understand about asynchronous execution rather than parallelism?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-a-e03": 3
+      }
+    },
+    {
+      "id": "q03",
+      "learnerId": "learner-a",
+      "text": "Retrieve the learner's confusion about the event loop and parallel execution.",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "relevant": {
+        "learner-a-e04": 3
+      }
+    },
+    {
+      "id": "q04",
+      "learnerId": "learner-a",
+      "text": "How did the learner explain Promise states and handlers?",
+      "conceptIds": [
+        "promise"
+      ],
+      "relevant": {
+        "learner-a-e05": 3
+      }
+    },
+    {
+      "id": "q05",
+      "learnerId": "learner-b",
+      "text": "Find the learner's explanation of lexical scope and captured variables.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-b-e04": 3
+      }
+    },
+    {
+      "id": "q06",
+      "learnerId": "learner-b",
+      "text": "What evidence shows the learner understood closures after the outer function returned?",
+      "conceptIds": [
+        "closure"
+      ],
+      "relevant": {
+        "learner-b-e05": 3
+      }
+    },
+    {
+      "id": "q07",
+      "learnerId": "learner-b",
+      "text": "Retrieve the learner's understanding of HTTP request methods.",
+      "conceptIds": [
+        "http"
+      ],
+      "relevant": {
+        "learner-b-e06": 3
+      }
+    },
+    {
+      "id": "q08",
+      "learnerId": "learner-b",
+      "text": "What did the learner say about transaction rollback and atomicity?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-b-e07": 3
+      }
+    },
+    {
+      "id": "q09",
+      "learnerId": "learner-c",
+      "text": "Find the learner's reasoning about SQL joins and unmatched rows.",
+      "conceptIds": [
+        "sql"
+      ],
+      "relevant": {
+        "learner-c-e06": 3
+      }
+    },
+    {
+      "id": "q10",
+      "learnerId": "learner-c",
+      "text": "What did the learner understand about authentication versus authorization?",
+      "conceptIds": [
+        "auth"
+      ],
+      "relevant": {
+        "learner-c-e07": 3
+      }
+    },
+    {
+      "id": "q11",
+      "learnerId": "learner-c",
+      "text": "Retrieve evidence about the learner mixing up isolation and durability.",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-c-e08": 3,
+        "learner-c-e05": 2
+      }
+    },
+    {
+      "id": "q12",
+      "learnerId": "learner-c",
+      "text": "How did the learner explain Promise states?",
+      "conceptIds": [
+        "promise"
+      ],
+      "relevant": {
+        "learner-c-e01": 3
+      }
+    }
+  ],
+  "evaluationCutoff": "2026-12-20T12:00:00.000Z"
+}
