@@ -1,0 +1,51 @@
+{
+  "datasetId": "evilearn-synthetic-retrieval-v0.1",
+  "version": "0.1.0",
+  "provenance": "Authored synthetic benchmark data; no real learner records or external dataset claims.",
+  "description": "Controlled retrieval cases for learner-specific episodic memory. Each query has explicit graded relevance labels.",
+  "learners": ["learner-a"],
+  "concepts": [
+    {"id":"async","name":"Asynchronous JavaScript"},
+    {"id":"callback","name":"Callbacks"},
+    {"id":"promise","name":"Promises"},
+    {"id":"event-loop","name":"Event Loop"},
+    {"id":"closure","name":"Closures"},
+    {"id":"scope","name":"Lexical Scope"},
+    {"id":"http","name":"HTTP Requests"},
+    {"id":"database","name":"Database Transactions"}
+  ],
+  "conceptEdges": [
+    {"source":"callback","target":"async","type":"prerequisite_of","weight":1,"bidirectional":true},
+    {"source":"promise","target":"async","type":"prerequisite_of","weight":1,"bidirectional":true},
+    {"source":"event-loop","target":"async","type":"related_to","weight":0.8,"bidirectional":true},
+    {"source":"scope","target":"closure","type":"prerequisite_of","weight":1,"bidirectional":true}
+  ],
+  "episodes": [
+    {"id":"e01","conceptIds":["callback","async"],"text":"Learner repeatedly believed a JavaScript callback always executes immediately. Review showed callbacks execute when the receiving API or event loop schedules them.","summary":"Repeated misconception: callbacks always execute immediately.","updatedAt":"2026-12-01T10:00:00.000Z"},
+    {"id":"e02","conceptIds":["promise","async"],"text":"Learner correctly explained that a Promise represents the eventual completion or failure of an asynchronous operation and can be pending, fulfilled, or rejected.","summary":"Correct explanation of Promise states.","updatedAt":"2026-12-02T10:00:00.000Z"},
+    {"id":"e03","conceptIds":["event-loop","async"],"text":"Learner confused the JavaScript event loop with parallel execution. Discussed call stack, task queue, and when queued callbacks run.","summary":"Event loop versus parallel execution confusion.","updatedAt":"2026-12-03T10:00:00.000Z"},
+    {"id":"e04","conceptIds":["closure","scope"],"text":"Learner used a closure to retain access to a variable from its lexical scope after the outer function returned.","summary":"Closure retains lexical environment.","updatedAt":"2026-12-04T10:00:00.000Z"},
+    {"id":"e05","conceptIds":["http"],"text":"Learner studied HTTP request methods GET POST PUT PATCH and DELETE and their intended semantics.","summary":"HTTP methods practice.","updatedAt":"2026-12-05T10:00:00.000Z"},
+    {"id":"e06","conceptIds":["database"],"text":"Learner explored database transactions, atomicity, consistency, isolation, and durability in relational databases.","summary":"Database transaction and ACID concepts.","updatedAt":"2026-12-06T10:00:00.000Z"},
+    {"id":"e07","conceptIds":["callback"],"text":"Learner answered a question about callback functions and initially said a callback is called before the current function starts.","summary":"Callback timing misconception evidence.","updatedAt":"2026-12-07T10:00:00.000Z"},
+    {"id":"e08","conceptIds":["promise"],"text":"Learner chained then catch and finally handlers and identified that then returns a new Promise.","summary":"Promise chaining exercise.","updatedAt":"2026-12-08T10:00:00.000Z"},
+    {"id":"e09","conceptIds":["event-loop"],"text":"Learner traced synchronous code before queued microtasks and timer callbacks, including Promise reactions.","summary":"Microtask and task ordering.","updatedAt":"2026-12-09T10:00:00.000Z"},
+    {"id":"e10","conceptIds":["closure"],"text":"Learner had difficulty explaining why an inner function can access variables declared in an outer function.","summary":"Closure and outer variable access difficulty.","updatedAt":"2026-12-10T10:00:00.000Z"},
+    {"id":"e11","conceptIds":["http"],"text":"Learner implemented fetch to make an HTTP request and handled a JSON response.","summary":"Fetch API exercise.","updatedAt":"2026-12-11T10:00:00.000Z"},
+    {"id":"e12","conceptIds":["database"],"text":"Learner considered rollback behavior when one operation in a database transaction fails.","summary":"Transaction rollback discussion.","updatedAt":"2026-12-12T10:00:00.000Z"},
+    {"id":"e13","conceptIds":["async","callback"],"text":"Learner revisited asynchronous callbacks and correctly stated that a callback may run later after an event or operation completes.","summary":"Correction of callback timing misconception.","updatedAt":"2026-12-13T10:00:00.000Z"},
+    {"id":"e14","conceptIds":["promise","event-loop"],"text":"Learner compared Promise microtasks with timer tasks and explained their event loop ordering.","summary":"Promise microtask ordering.","updatedAt":"2026-12-14T10:00:00.000Z"},
+    {"id":"e15","conceptIds":["scope","closure"],"text":"Learner traced lexical scope lookup through nested functions and identified the variables captured by a closure.","summary":"Lexical scope lookup and captured variables.","updatedAt":"2026-12-15T10:00:00.000Z"},
+    {"id":"e16","conceptIds":["http"],"text":"Learner distinguished HTTP status codes 200 201 400 401 404 and 500.","summary":"HTTP status code review.","updatedAt":"2026-12-16T10:00:00.000Z"}
+  ],
+  "queries": [
+    {"id":"q01","text":"What mistake did the learner make about callback timing?","conceptIds":["callback"],"relevant":{"e01":3,"e07":3,"e13":2}},
+    {"id":"q02","text":"Retrieve the learner's understanding of Promise states and chaining.","conceptIds":["promise"],"relevant":{"e02":3,"e08":3,"e14":1}},
+    {"id":"q03","text":"What did the learner misunderstand about the event loop and parallel execution?","conceptIds":["event-loop"],"relevant":{"e03":3,"e09":2,"e14":2}},
+    {"id":"q04","text":"Find the learner's work explaining how closures retain lexical variables.","conceptIds":["closure"],"relevant":{"e04":3,"e10":2,"e15":3}},
+    {"id":"q05","text":"Which HTTP methods did the learner study?","conceptIds":["http"],"relevant":{"e05":3,"e11":2,"e16":1}},
+    {"id":"q06","text":"What did the learner learn about ACID and rollback in database transactions?","conceptIds":["database"],"relevant":{"e06":3,"e12":3}},
+    {"id":"q07","text":"Find evidence that the callback timing misconception was corrected.","conceptIds":["callback","async"],"relevant":{"e13":3,"e01":2,"e07":2}},
+    {"id":"q08","text":"Retrieve the learner's explanation of Promise microtasks versus timer tasks.","conceptIds":["promise","event-loop"],"relevant":{"e14":3,"e09":2,"e02":1}}
+  ]
+}

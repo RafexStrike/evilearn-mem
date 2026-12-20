@@ -1,0 +1,9 @@
+node_modules/
+.env
+.data/
+data/*.json
+data/*.tmp
+coverage/
+.DS_Store
+dump-codebase.cjs
+codebase_dump.md

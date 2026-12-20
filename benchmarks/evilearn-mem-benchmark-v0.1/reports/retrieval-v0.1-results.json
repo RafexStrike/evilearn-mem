@@ -1,0 +1,776 @@
+{
+  "benchmark": "EviLearn-Mem Retrieval Benchmark v0.1",
+  "generatedAt": "2026-12-20T06:48:38.806Z",
+  "dataset": {
+    "id": "evilearn-synthetic-retrieval-v0.1",
+    "version": "0.1.0",
+    "queryCount": 8,
+    "episodeCount": 16,
+    "provenance": "Authored synthetic benchmark data; no real learner records or external dataset claims."
+  },
+  "protocol": {
+    "k": 5,
+    "learnerIsolation": "single synthetic learner corpus",
+    "temporalCutoff": "2026-12-20T12:00:00.000Z",
+    "embedding": "deterministic local feature-hash",
+    "repeats": 1,
+    "note": "Single-process synthetic diagnostic; latency is indicative only. No statistical claim of generalization."
+  },
+  "methods": {
+    "chronological": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.3541666666666667,
+          "sampleStdDev": 0.05892556509887897,
+          "n": 8
+        },
+        "precisionAtK": {
+          "mean": 0.19999999999999998,
+          "sampleStdDev": 2.967195843610875e-17,
+          "n": 8
+        },
+        "reciprocalRank": {
+          "mean": 0.4,
+          "sampleStdDev": 0.2586595482574767,
+          "n": 8
+        },
+        "ndcgAtK": {
+          "mean": 0.20432679849384044,
+          "sampleStdDev": 0.12312049033154802,
+          "n": 8
+        },
+        "latencyMs": {
+          "mean": 1.2002690000000014,
+          "sampleStdDev": 3.3785156142480264,
+          "n": 8
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.25,
+          "ndcgAtK": 0.10002933042832422,
+          "latencyMs": 9.561668000000004,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.04195859965531652,
+          "latencyMs": 0.008225000000003035,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.14433083962070967,
+          "latencyMs": 0.004806000000002086,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.34192741420282435,
+          "latencyMs": 0.006250999999998896,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.10646464774659967,
+          "latencyMs": 0.0058300000000031105,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.2,
+          "ndcgAtK": 0.23719771276929622,
+          "latencyMs": 0.0059269999999997935,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.25,
+          "ndcgAtK": 0.290079576414554,
+          "latencyMs": 0.003954000000000235,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.3726262671130988,
+          "latencyMs": 0.0054909999999992465,
+          "rankedIds": [
+            "e16",
+            "e15",
+            "e14",
+            "e13",
+            "e12"
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.9166666666666666,
+          "sampleStdDev": 0.1543033499620919,
+          "n": 8
+        },
+        "precisionAtK": {
+          "mean": 0.525,
+          "sampleStdDev": 0.1035098339013531,
+          "n": 8
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 8
+        },
+        "ndcgAtK": {
+          "mean": 0.8838614477202243,
+          "sampleStdDev": 0.12161003173260987,
+          "n": 8
+        },
+        "latencyMs": {
+          "mean": 0.911038500000001,
+          "sampleStdDev": 1.6842193460521355,
+          "n": 8
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9129425246483648,
+          "latencyMs": 5.0516429999999986,
+          "rankedIds": [
+            "e07",
+            "e11",
+            "e01",
+            "e13",
+            "e15"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.6293789948297479,
+          "latencyMs": 0.23830500000000399,
+          "rankedIds": [
+            "e02",
+            "e09",
+            "e14",
+            "e15",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.8556691603792903,
+          "latencyMs": 0.19337200000000365,
+          "rankedIds": [
+            "e03",
+            "e14",
+            "e07",
+            "e01",
+            "e13"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.17160700000000162,
+          "rankedIds": [
+            "e04",
+            "e15",
+            "e10",
+            "e03",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9721212198129313,
+          "latencyMs": 0.2373449999999977,
+          "rankedIds": [
+            "e05",
+            "e16",
+            "e11",
+            "e15",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3176739999999967,
+          "rankedIds": [
+            "e06",
+            "e12",
+            "e07",
+            "e10",
+            "e15"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.8579514172105233,
+          "latencyMs": 0.29972000000000065,
+          "rankedIds": [
+            "e07",
+            "e13",
+            "e01",
+            "e02",
+            "e08"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.8428282648809379,
+          "latencyMs": 0.7786420000000049,
+          "rankedIds": [
+            "e09",
+            "e14",
+            "e02",
+            "e15",
+            "e03"
+          ]
+        }
+      ]
+    },
+    "dense-hash": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.5833333333333333,
+          "sampleStdDev": 0.4272466296411038,
+          "n": 8
+        },
+        "precisionAtK": {
+          "mean": 0.325,
+          "sampleStdDev": 0.23754698783308414,
+          "n": 8
+        },
+        "reciprocalRank": {
+          "mean": 0.578125,
+          "sampleStdDev": 0.3742966287182417,
+          "n": 8
+        },
+        "ndcgAtK": {
+          "mean": 0.4899833754833211,
+          "sampleStdDev": 0.38315419991420036,
+          "n": 8
+        },
+        "latencyMs": {
+          "mean": 0.6554812499999993,
+          "sampleStdDev": 0.34901035274523906,
+          "n": 8
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 0.3333333333333333,
+          "ndcgAtK": 0.5806522293163516,
+          "latencyMs": 1.4386579999999967,
+          "rankedIds": [
+            "e06",
+            "e12",
+            "e07",
+            "e13",
+            "e01"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.3776273968978487,
+          "latencyMs": 0.6023349999999965,
+          "rankedIds": [
+            "e14",
+            "e06",
+            "e02",
+            "e09",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.42495889834839423,
+          "latencyMs": 0.4722020000000029,
+          "rankedIds": [
+            "e01",
+            "e03",
+            "e12",
+            "e07",
+            "e06"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "reciprocalRank": 0.16666666666666666,
+          "ndcgAtK": 0,
+          "latencyMs": 0.5378720000000001,
+          "rankedIds": [
+            "e12",
+            "e06",
+            "e01",
+            "e02",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "reciprocalRank": 0.125,
+          "ndcgAtK": 0,
+          "latencyMs": 0.6959489999999988,
+          "rankedIds": [
+            "e10",
+            "e06",
+            "e09",
+            "e01",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5722239999999985,
+          "rankedIds": [
+            "e06",
+            "e12",
+            "e07",
+            "e01",
+            "e13"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 0.5,
+          "ndcgAtK": 0.5366284793039741,
+          "latencyMs": 0.6923490000000001,
+          "rankedIds": [
+            "e03",
+            "e13",
+            "e08",
+            "e06",
+            "e01"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.23226100000000116,
+          "rankedIds": [
+            "e14",
+            "e09",
+            "e02",
+            "e04",
+            "e10"
+          ]
+        }
+      ]
+    },
+    "bm25+dense-hash": {
+      "summary": {
+        "recallAtK": {
+          "mean": 0.7916666666666666,
+          "sampleStdDev": 0.2480079363809483,
+          "n": 8
+        },
+        "precisionAtK": {
+          "mean": 0.45,
+          "sampleStdDev": 0.14142135623730948,
+          "n": 8
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 8
+        },
+        "ndcgAtK": {
+          "mean": 0.8569829809924117,
+          "sampleStdDev": 0.1552708512342002,
+          "n": 8
+        },
+        "latencyMs": {
+          "mean": 0.46279424999999996,
+          "sampleStdDev": 0.1681065480859006,
+          "n": 8
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9838988741111756,
+          "latencyMs": 0.8495419999999996,
+          "rankedIds": [
+            "e07",
+            "e01",
+            "e06",
+            "e13",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.6403662530558959,
+          "latencyMs": 0.37227699999999686,
+          "rankedIds": [
+            "e02",
+            "e14",
+            "e09",
+            "e06",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.7978637366933587,
+          "latencyMs": 0.5052549999999982,
+          "rankedIds": [
+            "e03",
+            "e01",
+            "e07",
+            "e14",
+            "e12"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.688482449852666,
+          "latencyMs": 0.38154300000000063,
+          "rankedIds": [
+            "e04",
+            "e10",
+            "e01",
+            "e12",
+            "e02"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.7452525342261976,
+          "latencyMs": 0.3847029999999947,
+          "rankedIds": [
+            "e05",
+            "e10",
+            "e06",
+            "e01",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.5022630000000063,
+          "rankedIds": [
+            "e06",
+            "e12",
+            "e07",
+            "e01",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.34837400000000684,
+          "rankedIds": [
+            "e13",
+            "e07",
+            "e01",
+            "e08",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 0.3583969999999965,
+          "rankedIds": [
+            "e14",
+            "e09",
+            "e02",
+            "e04",
+            "e03"
+          ]
+        }
+      ]
+    },
+    "full-evilearn-hybrid": {
+      "summary": {
+        "recallAtK": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 8
+        },
+        "precisionAtK": {
+          "mean": 0.575,
+          "sampleStdDev": 0.07071067811865474,
+          "n": 8
+        },
+        "reciprocalRank": {
+          "mean": 1,
+          "sampleStdDev": 0,
+          "n": 8
+        },
+        "ndcgAtK": {
+          "mean": 0.9832063981310903,
+          "sampleStdDev": 0.02538547873310776,
+          "n": 8
+        },
+        "latencyMs": {
+          "mean": 2.6924326250000004,
+          "sampleStdDev": 1.4044168341323295,
+          "n": 8
+        }
+      },
+      "queries": [
+        {
+          "queryId": "q01",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9594535145926796,
+          "latencyMs": 5.337219000000005,
+          "rankedIds": [
+            "e07",
+            "e13",
+            "e01",
+            "e03",
+            "e02"
+          ]
+        },
+        {
+          "queryId": "q02",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9340764506431116,
+          "latencyMs": 1.8378040000000055,
+          "rankedIds": [
+            "e02",
+            "e14",
+            "e08",
+            "e03",
+            "e09"
+          ]
+        },
+        {
+          "queryId": "q03",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 3.1091479999999905,
+          "rankedIds": [
+            "e03",
+            "e14",
+            "e09",
+            "e01",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q04",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 3.6199690000000118,
+          "rankedIds": [
+            "e04",
+            "e15",
+            "e10",
+            "e07",
+            "e03"
+          ]
+        },
+        {
+          "queryId": "q05",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 0.9721212198129313,
+          "latencyMs": 3.256754000000001,
+          "rankedIds": [
+            "e05",
+            "e16",
+            "e11",
+            "e15",
+            "e07"
+          ]
+        },
+        {
+          "queryId": "q06",
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 1.7844609999999932,
+          "rankedIds": [
+            "e12",
+            "e06",
+            "e07",
+            "e10",
+            "e15"
+          ]
+        },
+        {
+          "queryId": "q07",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 1.3691859999999991,
+          "rankedIds": [
+            "e13",
+            "e01",
+            "e07",
+            "e03",
+            "e02"
+          ]
+        },
+        {
+          "queryId": "q08",
+          "recallAtK": 1,
+          "precisionAtK": 0.6,
+          "reciprocalRank": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 1.2249199999999973,
+          "rankedIds": [
+            "e14",
+            "e09",
+            "e02",
+            "e03",
+            "e08"
+          ]
+        }
+      ]
+    }
+  }
+}
