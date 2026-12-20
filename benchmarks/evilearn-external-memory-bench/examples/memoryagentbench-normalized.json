@@ -1,0 +1,12 @@
+[
+  {
+    "learner_id": "example-learner",
+    "memories": [
+      {"id":"m1","text":"The learner prefers JavaScript promises to be explained using event-loop examples.","timestamp":"2024-01-01T10:00:00Z","session_id":"s1"},
+      {"id":"m2","text":"The learner confused promise resolution with immediate callback execution.","timestamp":"2024-01-02T10:00:00Z","session_id":"s2"}
+    ],
+    "queries": [
+      {"id":"q1","question":"What confusion did the learner have about promises?","relevant_memory_ids":["m2"],"category":"retrieval"}
+    ]
+  }
+]

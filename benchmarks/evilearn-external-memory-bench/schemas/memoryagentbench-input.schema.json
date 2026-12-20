@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryAgentBench normalized retrieval input",
+  "type": "object",
+  "required": ["memories", "queries"],
+  "properties": {
+    "learner_id": {"type":"string"},
+    "memories": {"type":"array", "items":{"type":"object", "required":["text"], "properties":{"id":{"type":"string"},"text":{"type":"string"},"content":{"type":"string"},"memory":{"type":"string"},"timestamp":{},"created_at":{},"session_id":{"type":"string"},"metadata":{"type":"object"}}}},
+    "queries": {"type":"array", "items":{"type":"object", "required":["question","relevant_memory_ids"], "properties":{"id":{"type":"string"},"question":{"type":"string"},"query":{"type":"string"},"relevant_memory_ids":{"type":"array","items":{"type":"string"}},"relevant_episode_ids":{"type":"array","items":{"type":"string"}},"evidence_ids":{"type":"array","items":{"type":"string"}},"category":{"type":"string"},"task_type":{"type":"string"},"answer":{"type":"string"},"timestamp":{},"metadata":{"type":"object"}}}}
+  }
+}

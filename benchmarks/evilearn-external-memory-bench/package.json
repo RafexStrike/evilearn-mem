@@ -1,0 +1,15 @@
+{
+  "name": "evilearn-external-memory-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Adapters and retrieval evaluation harness for LoCoMo, LongMemEval and MemoryAgentBench with EviLearn-Mem",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node --test",
+    "convert:locomo": "node cli/convert.js locomo",
+    "convert:longmemeval": "node cli/convert.js longmemeval",
+    "convert:memoryagentbench": "node cli/convert.js memoryagentbench",
+    "evaluate": "node cli/evaluate.js"
+  }
+}

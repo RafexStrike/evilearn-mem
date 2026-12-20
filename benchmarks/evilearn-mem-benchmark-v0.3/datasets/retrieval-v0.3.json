@@ -1,0 +1,2030 @@
+{
+  "datasetId": "evilearn-synthetic-retrieval-v0.3",
+  "version": "0.3.0",
+  "provenance": "Synthetic benchmark authored for controlled retrieval diagnostics; no real learner records or external dataset claims.",
+  "description": "Expanded multi-learner retrieval benchmark with eight synthetic learners, 112 episodes, query-family slices, learner-filtered evaluation, lexical hard negatives, and a curriculum-edge ablation.",
+  "learners": [
+    "learner-a",
+    "learner-b",
+    "learner-c",
+    "learner-d",
+    "learner-e",
+    "learner-f",
+    "learner-g",
+    "learner-h"
+  ],
+  "concepts": [
+    {
+      "id": "callback",
+      "name": "Callbacks"
+    },
+    {
+      "id": "async",
+      "name": "Asynchronous JavaScript"
+    },
+    {
+      "id": "event-loop",
+      "name": "Event Loop"
+    },
+    {
+      "id": "promise",
+      "name": "Promises"
+    },
+    {
+      "id": "scope",
+      "name": "Lexical Scope"
+    },
+    {
+      "id": "closure",
+      "name": "Closures"
+    },
+    {
+      "id": "http",
+      "name": "HTTP Requests"
+    },
+    {
+      "id": "auth",
+      "name": "Authentication"
+    },
+    {
+      "id": "database",
+      "name": "Database Transactions"
+    },
+    {
+      "id": "sql",
+      "name": "SQL Joins"
+    },
+    {
+      "id": "cache",
+      "name": "Caching"
+    },
+    {
+      "id": "error-handling",
+      "name": "Error Handling"
+    }
+  ],
+  "conceptEdges": [
+    {
+      "source": "callback",
+      "target": "async",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "promise",
+      "target": "async",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "event-loop",
+      "target": "async",
+      "type": "related_to",
+      "weight": 0.8,
+      "bidirectional": true
+    },
+    {
+      "source": "scope",
+      "target": "closure",
+      "type": "prerequisite_of",
+      "weight": 1,
+      "bidirectional": true
+    },
+    {
+      "source": "http",
+      "target": "auth",
+      "type": "related_to",
+      "weight": 0.7,
+      "bidirectional": true
+    },
+    {
+      "source": "database",
+      "target": "sql",
+      "type": "related_to",
+      "weight": 0.8,
+      "bidirectional": true
+    },
+    {
+      "source": "error-handling",
+      "target": "async",
+      "type": "related_to",
+      "weight": 0.6,
+      "bidirectional": true
+    },
+    {
+      "source": "cache",
+      "target": "http",
+      "type": "related_to",
+      "weight": 0.7,
+      "bidirectional": true
+    }
+  ],
+  "episodes": [
+    {
+      "id": "learner-a-e01",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-a-e02",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e03",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e04",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-a-e05",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e06",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e07",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e08",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e09",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e10",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e11",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e12",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e01",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Student believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-b-e02",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Student traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e03",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Student distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e04",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Student confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-b-e05",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Student explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e06",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Student traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e07",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Student used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e08",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e09",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Student distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e10",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e11",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Student joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e12",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Student explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e01",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "The learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-c-e02",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "The learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e03",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "The learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e04",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "The learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-c-e05",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "The learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e06",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "The learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e07",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "The learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e08",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "The learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e09",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "The learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e10",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "The learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e11",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "The learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e12",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "The learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e01",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-d-e02",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e03",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e04",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-d-e05",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e06",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e07",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e08",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e09",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e10",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e11",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e12",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e01",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-e-e02",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e03",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e04",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-e-e05",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e06",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e07",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e08",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e09",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e10",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e11",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e12",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e01",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Student believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-f-e02",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Student traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e03",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Student distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e04",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Student confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-f-e05",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Student explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e06",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Student traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e07",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Student used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e08",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e09",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Student distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e10",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e11",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Student joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e12",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Student explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e01",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "The learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-g-e02",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "The learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e03",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "The learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e04",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "The learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-g-e05",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "The learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e06",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "The learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e07",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "The learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e08",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "The learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e09",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "The learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e10",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "The learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e11",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "The learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e12",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "The learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e01",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner believed a callback runs immediately; tracing the API showed it executes when the receiving operation invokes it.",
+      "summary": "Callback invocation misconception",
+      "updatedAt": "2026-10-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-callback"
+      ]
+    },
+    {
+      "id": "learner-h-e02",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "callback"
+      ],
+      "text": "Learner traced nested callback order and identified which function schedules the continuation.",
+      "summary": "Callback execution order",
+      "updatedAt": "2026-10-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e03",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "async"
+      ],
+      "text": "Learner distinguished asynchronous waiting from parallel execution and explained that the JavaScript thread can continue other work.",
+      "summary": "Async versus parallel execution",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e04",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "event-loop"
+      ],
+      "text": "Learner confused the event loop with a second execution thread; reviewed call stack, task queue and microtasks.",
+      "summary": "Event loop misconception",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": [
+        "mis-event-loop"
+      ]
+    },
+    {
+      "id": "learner-h-e05",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "promise"
+      ],
+      "text": "Learner explained pending, fulfilled and rejected Promise states and traced how then handlers are queued.",
+      "summary": "Promise states and handlers",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e06",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "scope"
+      ],
+      "text": "Learner traced lexical environment lookup through nested functions and identified the binding an inner function reads.",
+      "summary": "Lexical scope lookup",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e07",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "closure"
+      ],
+      "text": "Learner used a closure to retain access to an outer variable after the outer function returned.",
+      "summary": "Closure retains outer binding",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e08",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner compared GET, POST, PUT, PATCH and DELETE request semantics and idempotency.",
+      "summary": "HTTP method semantics",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e09",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "auth"
+      ],
+      "text": "Learner distinguished authentication from authorization and traced session token validation.",
+      "summary": "Authentication versus authorization",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e10",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner explained transaction atomicity, consistency, isolation and durability using a failed update example.",
+      "summary": "Database transaction properties",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e11",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "sql"
+      ],
+      "text": "Learner joined customer and order tables using a foreign key and explained duplicate rows from one-to-many joins.",
+      "summary": "SQL join cardinality",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e12",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "cache"
+      ],
+      "text": "Learner explained cache invalidation, stale values and time-to-live behavior for an HTTP response cache.",
+      "summary": "Cache invalidation",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e13",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-a-e14",
+      "learnerId": "learner-a",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e13",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-b-e14",
+      "learnerId": "learner-b",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e13",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "The learner discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-c-e14",
+      "learnerId": "learner-c",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "The learner mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e13",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-d-e14",
+      "learnerId": "learner-d",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e13",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-e-e14",
+      "learnerId": "learner-e",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e13",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "The learner discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-f-e14",
+      "learnerId": "learner-f",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "The learner mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e13",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Learner discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-g-e14",
+      "learnerId": "learner-g",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Learner mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e13",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "http"
+      ],
+      "text": "Student discussed HTTP status codes in a monitoring dashboard but did not address request methods or authentication.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-01T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    },
+    {
+      "id": "learner-h-e14",
+      "learnerId": "learner-h",
+      "conceptIds": [
+        "database"
+      ],
+      "text": "Student mentioned database connection pooling and query latency, without discussing transaction isolation or SQL joins.",
+      "summary": "Lexically similar but conceptually distinct hard negative",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "status": "active",
+      "eventIds": [],
+      "misconceptionIds": []
+    }
+  ],
+  "queries": [
+    {
+      "id": "learner-a-q01",
+      "learnerId": "learner-a",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-a-e01": 3,
+        "learner-a-e02": 2
+      }
+    },
+    {
+      "id": "learner-a-q02",
+      "learnerId": "learner-a",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-a-e03": 3,
+        "learner-a-e04": 1
+      }
+    },
+    {
+      "id": "learner-a-q03",
+      "learnerId": "learner-a",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-a-e06": 3,
+        "learner-a-e07": 1
+      }
+    },
+    {
+      "id": "learner-a-q04",
+      "learnerId": "learner-a",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-a-e10": 3
+      }
+    },
+    {
+      "id": "learner-b-q01",
+      "learnerId": "learner-b",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-b-e01": 3,
+        "learner-b-e02": 2
+      }
+    },
+    {
+      "id": "learner-b-q02",
+      "learnerId": "learner-b",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-b-e03": 3,
+        "learner-b-e04": 1
+      }
+    },
+    {
+      "id": "learner-b-q03",
+      "learnerId": "learner-b",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-b-e06": 3,
+        "learner-b-e07": 1
+      }
+    },
+    {
+      "id": "learner-b-q04",
+      "learnerId": "learner-b",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-b-e10": 3
+      }
+    },
+    {
+      "id": "learner-c-q01",
+      "learnerId": "learner-c",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-c-e01": 3,
+        "learner-c-e02": 2
+      }
+    },
+    {
+      "id": "learner-c-q02",
+      "learnerId": "learner-c",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-c-e03": 3,
+        "learner-c-e04": 1
+      }
+    },
+    {
+      "id": "learner-c-q03",
+      "learnerId": "learner-c",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-c-e06": 3,
+        "learner-c-e07": 1
+      }
+    },
+    {
+      "id": "learner-c-q04",
+      "learnerId": "learner-c",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-c-e10": 3
+      }
+    },
+    {
+      "id": "learner-d-q01",
+      "learnerId": "learner-d",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-d-e01": 3,
+        "learner-d-e02": 2
+      }
+    },
+    {
+      "id": "learner-d-q02",
+      "learnerId": "learner-d",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-d-e03": 3,
+        "learner-d-e04": 1
+      }
+    },
+    {
+      "id": "learner-d-q03",
+      "learnerId": "learner-d",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-d-e06": 3,
+        "learner-d-e07": 1
+      }
+    },
+    {
+      "id": "learner-d-q04",
+      "learnerId": "learner-d",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-d-e10": 3
+      }
+    },
+    {
+      "id": "learner-e-q01",
+      "learnerId": "learner-e",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-e-e01": 3,
+        "learner-e-e02": 2
+      }
+    },
+    {
+      "id": "learner-e-q02",
+      "learnerId": "learner-e",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-e-e03": 3,
+        "learner-e-e04": 1
+      }
+    },
+    {
+      "id": "learner-e-q03",
+      "learnerId": "learner-e",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-e-e06": 3,
+        "learner-e-e07": 1
+      }
+    },
+    {
+      "id": "learner-e-q04",
+      "learnerId": "learner-e",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-e-e10": 3
+      }
+    },
+    {
+      "id": "learner-f-q01",
+      "learnerId": "learner-f",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-f-e01": 3,
+        "learner-f-e02": 2
+      }
+    },
+    {
+      "id": "learner-f-q02",
+      "learnerId": "learner-f",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-f-e03": 3,
+        "learner-f-e04": 1
+      }
+    },
+    {
+      "id": "learner-f-q03",
+      "learnerId": "learner-f",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-f-e06": 3,
+        "learner-f-e07": 1
+      }
+    },
+    {
+      "id": "learner-f-q04",
+      "learnerId": "learner-f",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-f-e10": 3
+      }
+    },
+    {
+      "id": "learner-g-q01",
+      "learnerId": "learner-g",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-g-e01": 3,
+        "learner-g-e02": 2
+      }
+    },
+    {
+      "id": "learner-g-q02",
+      "learnerId": "learner-g",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-g-e03": 3,
+        "learner-g-e04": 1
+      }
+    },
+    {
+      "id": "learner-g-q03",
+      "learnerId": "learner-g",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-g-e06": 3,
+        "learner-g-e07": 1
+      }
+    },
+    {
+      "id": "learner-g-q04",
+      "learnerId": "learner-g",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-g-e10": 3
+      }
+    },
+    {
+      "id": "learner-h-q01",
+      "learnerId": "learner-h",
+      "type": "direct",
+      "text": "Which memory records the learner's misunderstanding about when a callback executes?",
+      "conceptIds": [
+        "callback"
+      ],
+      "relevant": {
+        "learner-h-e01": 3,
+        "learner-h-e02": 2
+      }
+    },
+    {
+      "id": "learner-h-q02",
+      "learnerId": "learner-h",
+      "type": "paraphrase",
+      "text": "What did the learner previously understand about waiting for work without blocking the rest of JavaScript?",
+      "conceptIds": [
+        "async"
+      ],
+      "relevant": {
+        "learner-h-e03": 3,
+        "learner-h-e04": 1
+      }
+    },
+    {
+      "id": "learner-h-q03",
+      "learnerId": "learner-h",
+      "type": "prerequisite",
+      "text": "Retrieve the learner's earlier explanation of the variable lookup rules needed to understand closures.",
+      "conceptIds": [
+        "scope"
+      ],
+      "relevant": {
+        "learner-h-e06": 3,
+        "learner-h-e07": 1
+      }
+    },
+    {
+      "id": "learner-h-q04",
+      "learnerId": "learner-h",
+      "type": "hard-negative",
+      "text": "What did the learner understand about transaction isolation and all-or-nothing database updates?",
+      "conceptIds": [
+        "database"
+      ],
+      "relevant": {
+        "learner-h-e10": 3
+      }
+    }
+  ],
+  "evaluationCutoff": "2026-12-20T12:00:00.000Z",
+  "annotation": {
+    "scale": "0-3 graded relevance",
+    "method": "Manually authored synthetic labels; not independently adjudicated.",
+    "note": "Relevance targets are limited to the learner named by each query."
+  }
+}
