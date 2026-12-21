@@ -1,0 +1,9 @@
+{
+  "topK": 8,
+  "tokenBudget": 1800,
+  "limit": null,
+  "methods": ["no-history", "bm25", "evilearn-hybrid"],
+  "goldSplit": "LongTutor-Gold-XES3G5M",
+  "randomSeed": 17,
+  "notes": "Gold evaluation only. Never tune on this split."
+}
